@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Classification accuracy (\%) on CIFAR-10 with different obfuscation methods.}
+\label{tab:cifar10}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccccc}
+\toprule
+Method & AlexNet & VGG & ResNet & DenseNet & ViT \\
+\midrule
+Baseline (No Defense) & 94.29 & 94.25 & 94.23 & 94.59 & 92.01 \\
+\midrule
+Disguised-Nets [36] & 84.18 & 85.51 & 86.11 & 87.65 & 80.37 \\
+Bit-Planes [12] & 84.58 & 83.57 & 84.88 & 85.91 & 81.64 \\
+CODER [38] & 89.78 & 89.68 & 91.05 & 90.32 & 87.25 \\
+Block-DP [18] & 83.70 & 83.06 & 85.62 & 85.69 & 81.58 \\
+VIM [21] & 91.10 & 91.19 & 91.54 & 91.78 & 88.93 \\
+PeriNet & 92.59 & 93.07 & 93.19 & 93.79 & 90.81 \\
+\midrule
+\textbf{SpectraShield (Ours)} & - & - & - & - & - \\
+\bottomrule
+\end{tabular}}
+\end{table}

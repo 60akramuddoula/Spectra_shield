@@ -1,0 +1,100 @@
+# SpectraShield — FiQA Experiment Configuration
+# Settings marked [PAPER] are from PeriNet's paper
+# Settings marked [ASSUMED] are reasonable defaults not disclosed in the paper
+
+# Dataset
+dataset:
+  name: "fiqa"                       # [PAPER] Table 4
+  num_classes: 3                     # [ASSUMED] Pos/Neg/Neutral discretization
+  max_seq_length: 128                # [ASSUMED] Standard for short financial text
+  # Sentiment discretization thresholds
+  positive_threshold: 0.3            # [ASSUMED] score >= 0.3 → positive
+  negative_threshold: -0.3           # [ASSUMED] score <= -0.3 → negative
+  vocab_size: 30000                  # [ASSUMED] For non-transformer models
+  embedding_dim: 300                 # [ASSUMED] Standard word embedding dimension
+
+# Backbone architectures
+backbones:
+  - name: "bilstm"                   # [PAPER] Table 4
+    hidden_dim: 256                  # [ASSUMED] Standard for sentiment analysis
+    num_layers: 2                    # [ASSUMED]
+    dropout: 0.3                     # [ASSUMED]
+    bidirectional: true              # Implied by "Bi" in BiLSTM
+
+  - name: "textcnn"                  # [PAPER] Table 4
+    filter_sizes: [3, 4, 5]          # [ASSUMED] Kim (2014) standard
+    num_filters: 100                 # [ASSUMED] Kim (2014) standard
+    dropout: 0.5                     # [ASSUMED] Kim (2014) standard
+
+  - name: "transenc"                 # [PAPER] Table 4
+    embed_dim: 256                   # [ASSUMED] Small transformer encoder
+    num_heads: 8                     # [ASSUMED]
+    num_layers: 2                    # [ASSUMED]
+    ff_dim: 512                      # [ASSUMED]
+    dropout: 0.1                     # [ASSUMED]
+
+  - name: "bert"                     # [PAPER] Table 4
+    pretrained: "bert-base-uncased"  # [PAPER] §5.1 "public checkpoints"
+    hidden_dim: 768                  # [PAPER] BERT-base specification
+
+  - name: "roberta"                  # [PAPER] Table 4
+    pretrained: "roberta-base"       # [PAPER] §5.1 "public checkpoints"
+    hidden_dim: 768                  # [PAPER] RoBERTa-base specification
+
+# Training — non-transformer models (BiLSTM, TextCNN, TransEnc)
+training_standard:
+  batch_size: 32                     # [ASSUMED]
+  epochs: 20                         # [ASSUMED]
+  optimizer: "adam"                   # [ASSUMED]
+  learning_rate: 0.001               # [ASSUMED]
+  weight_decay: 0.0001               # [ASSUMED]
+  scheduler: "step"                  # [ASSUMED] StepLR
+  scheduler_step_size: 7             # [ASSUMED]
+  scheduler_gamma: 0.5               # [ASSUMED]
+
+# Training — transformer models (BERT, RoBERTa)
+training_transformer:
+  batch_size: 32                     # [ASSUMED]
+  epochs: 5                          # [ASSUMED] Standard for fine-tuning
+  optimizer: "adamw"                 # [ASSUMED] Standard for transformers
+  learning_rate: 0.00002             # [ASSUMED] 2e-5, standard BERT fine-tuning
+  weight_decay: 0.01                 # [ASSUMED] Standard for AdamW
+  scheduler: "linear_warmup"         # [ASSUMED]
+  warmup_ratio: 0.1                  # [ASSUMED] 10% of steps for warm-up
+
+# Common training settings
+training_common:
+  num_workers: 4                     # [ASSUMED]
+  seed: 42                           # [ASSUMED] Reproducibility
+  gradient_clip: 1.0                 # [ASSUMED] Gradient clipping for stability
+
+# SpectraShield parameters (text mode)
+spectrashield:
+  # Frequency-Partitioned Obfuscation (text mode)
+  fpo:
+    noise_scale: 0.1                 # σ — Gaussian noise std
+    noise_amplification: 1.0         # α — noise multiplier
+    mask_init: 0.0                   # Initial logit for sigmoid mask
+    use_cayley: true                 # Use Cayley parametrization for orthogonal basis
+
+  # Harmonic Gating Activation (HGA)
+  hga:
+    init_alpha: 1.0
+    init_beta: 0.0
+
+  # Frequency Alignment Loss (FAL)
+  loss:
+    fal_weight: 0.1                  # λ
+    mask_sparsity_weight: 0.01       # μ
+
+# Evaluation
+evaluation:
+  metric: "f1_macro"                 # [PAPER] Table 4 reports F1-score
+  throughput_warmup_batches: 10      # [ASSUMED]
+  throughput_measure_batches: 50     # [ASSUMED]
+
+# Output paths
+output:
+  checkpoint_dir: "results/checkpoints/fiqa"
+  log_dir: "results/logs/fiqa"
+  results_dir: "results/tables"

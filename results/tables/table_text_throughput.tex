@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Throughput (sentences/sec) of text models with different obfuscation methods.}
+\label{tab:text_throughput}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccccc}
+\toprule
+Method & BiLSTM & Text-CNN & TransEnc & BERT & RoBERTa \\
+\midrule
+Baseline (No Defense) & 4821.3 & 5210.6 & 4387.2 & 1250.4 & 1189.5 \\
+\midrule
+Ew-tune [2] & 3112.8 & 3520.5 & 2947.3 & 720.2 & 683.7 \\
+1-Diffractor [28] & 3921.4 & 4102.8 & 3679.7 & 980.5 & 935.6 \\
+EP [7] & 4052.7 & 4289.4 & 3802.5 & 1100.7 & 979.1 \\
+PeriNet & 4685.6 & 4982.1 & 4233.9 & 1200.8 & 1148.2 \\
+\midrule
+\textbf{SpectraShield (Ours)} & - & - & - & - & - \\
+\bottomrule
+\end{tabular}}
+\end{table}

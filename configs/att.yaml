@@ -1,0 +1,57 @@
+# SpectraShield — AT&T / ORL Faces Experiment Configuration
+
+# Dataset
+dataset:
+  name: "att"
+  num_classes: 40                    # 40 subjects in AT&T/Olivetti dataset
+  image_size: 32                     # Resized from 64×64
+  channels: 3                       # Converted from grayscale
+
+# Backbone architectures
+backbones:
+  - name: "alexnet"
+  - name: "vgg16"
+  - name: "resnet18"
+  - name: "densenet121"
+  - name: "vit"
+    patch_size: 4
+    embed_dim: 256
+    num_heads: 8
+    num_layers: 6
+    mlp_ratio: 4.0
+
+# Training
+training:
+  batch_size: 32                     # Very small dataset (320 train images)
+  epochs: 200                        # More epochs for small dataset
+  optimizer: "adam"
+  learning_rate: 0.0005              # Lower LR for stability
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  num_workers: 2
+  seed: 42
+
+# SpectraShield parameters
+spectrashield:
+  fpo:
+    noise_scale: 0.08                # Slightly less noise for small dataset
+    noise_amplification: 1.0
+    mask_init: 0.0
+  hga:
+    init_alpha: 1.0
+    init_beta: 0.0
+  loss:
+    fal_weight: 0.1
+    mask_sparsity_weight: 0.01
+
+# Evaluation
+evaluation:
+  metric: "accuracy"
+  throughput_warmup_batches: 5
+  throughput_measure_batches: 20
+
+# Output paths
+output:
+  checkpoint_dir: "results/checkpoints/att"
+  log_dir: "results/logs/att"
+  results_dir: "results/tables"

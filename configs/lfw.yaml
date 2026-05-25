@@ -1,0 +1,57 @@
+# SpectraShield — LFW (Labeled Faces in the Wild) Experiment Configuration
+
+# Dataset
+dataset:
+  name: "lfw"
+  num_classes: 40                    # Depends on min_faces_per_person
+  image_size: 32                     # Resized from native resolution
+  channels: 3                       # RGB face images
+
+# Backbone architectures
+backbones:
+  - name: "alexnet"
+  - name: "vgg16"
+  - name: "resnet18"
+  - name: "densenet121"
+  - name: "vit"
+    patch_size: 4
+    embed_dim: 256
+    num_heads: 8
+    num_layers: 6
+    mlp_ratio: 4.0
+
+# Training
+training:
+  batch_size: 64                     # Smaller dataset → smaller batch
+  epochs: 100
+  optimizer: "adam"
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  scheduler: "cosine"
+  num_workers: 4
+  seed: 42
+
+# SpectraShield parameters
+spectrashield:
+  fpo:
+    noise_scale: 0.1
+    noise_amplification: 1.0
+    mask_init: 0.0
+  hga:
+    init_alpha: 1.0
+    init_beta: 0.0
+  loss:
+    fal_weight: 0.1
+    mask_sparsity_weight: 0.01
+
+# Evaluation
+evaluation:
+  metric: "accuracy"
+  throughput_warmup_batches: 10
+  throughput_measure_batches: 50
+
+# Output paths
+output:
+  checkpoint_dir: "results/checkpoints/lfw"
+  log_dir: "results/logs/lfw"
+  results_dir: "results/tables"

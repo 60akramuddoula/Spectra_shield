@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Comparison of throughput (images per second) across different models using various obfuscation methods.}
+\label{tab:image_throughput}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccccc}
+\toprule
+Method & AlexNet & VGG & ResNet & DenseNet & ViT \\
+\midrule
+Baseline (No Defense) & 7636.8 & 421.4 & 632.2 & 565.2 & 325.2 \\
+\midrule
+Disguised-Nets [36] & 7223.2 & 405.3 & 595.7 & 527.1 & 307.2 \\
+Bit-Planes [12] & 7133.8 & 397.2 & 586.5 & 519.8 & 299.6 \\
+CODER [38] & 7338.7 & 410.7 & 612.1 & 543.1 & 304.1 \\
+Block-DP [18] & 6841.5 & 403.2 & 596.7 & 519.2 & 314.4 \\
+VIM [21] & 6810.1 & 401.9 & 582.2 & 520.4 & 316.5 \\
+PeriNet & 7501.1 & 419.1 & 621.8 & 556.5 & 320.8 \\
+\midrule
+\textbf{SpectraShield (Ours)} & - & - & - & - & - \\
+\bottomrule
+\end{tabular}}
+\end{table}

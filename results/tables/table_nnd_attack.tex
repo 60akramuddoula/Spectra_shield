@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Model inversion attack results under Nearest-Neighbor Decoding Attack in text modality.}
+\label{tab:nnd_attack}
+\begin{tabular}{l|ccc}
+\toprule
+ & \multicolumn{3}{c}{Nearest-Neighbor Decoding Attack} \\
+Method & BLEU $\downarrow$ & BERTScore $\downarrow$ & PII Recovery (\%) $\downarrow$ \\
+\midrule
+Baseline (No Defense) & 48.7 & 0.82 & 69.5 \\
+\midrule
+EW-tune ($\epsilon=1$) [2] & 36.8 & 0.72 & 40.3 \\
+1-Diffractor (15\%) [28] & 33.4 & 0.69 & 35.1 \\
+EP ($\sigma=0.1$) [7] & 28.1 & 0.63 & 27.5 \\
+PeriNet & 20.3 & 0.45 & 11.2 \\
+\midrule
+\textbf{SpectraShield (Ours)} & - & - & - \\
+\bottomrule
+\end{tabular}
+\end{table}

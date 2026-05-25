@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Model inversion attack results under Inverse Mapping Model Attack in text modality.}
+\label{tab:ima_attack}
+\begin{tabular}{l|ccc}
+\toprule
+ & \multicolumn{3}{c}{Inverse Mapping Model Attack} \\
+Method & BLEU $\downarrow$ & BERTScore $\downarrow$ & PII Recovery (\%) $\downarrow$ \\
+\midrule
+Baseline (No Defense) & 52.8 & 0.87 & 74.2 \\
+\midrule
+EW-tune ($\epsilon=1$) [2] & 38.6 & 0.74 & 41.5 \\
+1-Diffractor (15\%) [28] & 34.2 & 0.71 & 36.8 \\
+EP ($\sigma=0.1$) [7] & 29.5 & 0.65 & 28.7 \\
+PeriNet & 17.9 & 0.42 & 9.6 \\
+\midrule
+\textbf{SpectraShield (Ours)} & - & - & - \\
+\bottomrule
+\end{tabular}
+\end{table}

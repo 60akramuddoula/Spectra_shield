@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{F1-score (\%) on FiQA sentiment analysis with different obfuscation methods.}
+\label{tab:fiqa}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lccccc}
+\toprule
+Method & BiLSTM & Text-CNN & TransEnc & BERT & RoBERTa \\
+\midrule
+Baseline (No Defense) & 75.5 & 76.5 & 78.0 & 78.2 & 89.6 \\
+\midrule
+Ew-tune [2] & 68.5 & 69.5 & 69.8 & 76.5 & 73.2 \\
+1-Diffractor [28] & 69.5 & 71.1 & 72.5 & 73.8 & 69.3 \\
+EP [7] & 69.2 & 74.0 & 75.1 & 74.9 & 73.2 \\
+PeriNet & 74.2 & 75.8 & 77.1 & 77.6 & 79.4 \\
+\midrule
+\textbf{SpectraShield (Ours)} & - & - & - & - & - \\
+\bottomrule
+\end{tabular}}
+\end{table}

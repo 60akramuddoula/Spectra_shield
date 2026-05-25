@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\centering
+\caption{Comparison of task performance with different obfuscation methods across text datasets.}
+\label{tab:text_tasks}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{l|ccccc|ccccc|ccccc}
+\toprule
+Method & \multicolumn{5}{c}{FiQA (F1-score) $\uparrow$} & \multicolumn{5}{c}{FinNER (F1-score) $\uparrow$} & \multicolumn{5}{c}{AG News (Accuracy) $\uparrow$} \\
+ & BiLSTM & Text-CNN & TransEnc & BERT & RoBERTa & BiLSTM & Text-CNN & TransEnc & BERT & RoBERTa & BiLSTM & Text-CNN & TransEnc & BERT & RoBERTa \\
+\midrule
+Baseline (No Defense) & 75.5 & 76.5 & 78.0 & 78.2 & 80.6 & 79.2 & 81.3 & 82.5 & 83.4 & 84.6 & 90.8 & 92.1 & 93.5 & 94.8 & 95.2 \\
+\midrule
+EW-tune ($\epsilon=1$) [2] & 66.3 & 69.5 & 70.8 & 70.3 & 71.2 & 70.1 & 71.4 & 72.8 & 74.2 & 75.2 & 83.2 & 84.7 & 86.4 & 88.2 & 89.0 \\
+1-Diffractor (15\%) [28] & 69.5 & 71.1 & 72.6 & 72.5 & 73.8 & 69.3 & 70.8 & 71.4 & 71.8 & 72.2 & 84.0 & 85.2 & 87.5 & 89.5 & 90.1 \\
+EP ($\sigma=0.1$) [7] & 69.2 & 74.0 & 75.1 & 74.9 & 75.3 & 73.2 & 74.1 & 75.6 & 77.9 & 78.5 & 86.1 & 87.3 & 88.8 & 91.3 & 91.7 \\
+PeriNet & 74.2 & 75.8 & 77.1 & 77.6 & 79.4 & 78.2 & 79.7 & 80.9 & 82.1 & 83.0 & 89.7 & 91.0 & 92.2 & 93.7 & 94.1 \\
+\midrule
+\textbf{SpectraShield (Ours)} & - & - & - & - & - & - & - & - & - & - & - & - & - & - & - \\
+\bottomrule
+\end{tabular}}
+\end{table*}

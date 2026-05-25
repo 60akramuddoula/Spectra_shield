@@ -1,0 +1,37 @@
+# SpectraShield: Frequency-Partitioned Adaptive Privacy Shielding
+# Python >= 3.9
+
+# Core deep learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# NLP models and tokenizers
+transformers>=4.30.0
+datasets>=2.14.0
+tokenizers>=0.13.0
+
+# Scientific computing
+numpy>=1.24.0
+scipy>=1.10.0
+
+# DCT utilities (pure-PyTorch DCT implementation)
+torch-dct>=0.1.6
+
+# Metrics and evaluation
+scikit-learn>=1.2.0
+
+# Configuration
+PyYAML>=6.0
+
+# Progress bars
+tqdm>=4.65.0
+
+# Data handling and table generation
+pandas>=2.0.0
+tabulate>=0.9.0
+
+# Medical imaging datasets
+medmnist>=3.0.0
+
+# Image processing
+Pillow>=9.0.0

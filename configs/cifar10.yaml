@@ -1,0 +1,70 @@
+# SpectraShield — CIFAR-10 Experiment Configuration
+# Settings marked [PAPER] are from PeriNet's paper
+# Settings marked [ASSUMED] are reasonable defaults not disclosed in the paper
+
+# Dataset
+dataset:
+  name: "cifar10"                    # [PAPER] §5.1
+  num_classes: 10                    # [PAPER]
+  image_size: 32                     # [PAPER] CIFAR-10 native resolution
+  channels: 3                       # [PAPER]
+  mean: [0.4914, 0.4822, 0.4465]    # [ASSUMED] Standard CIFAR-10 normalization
+  std: [0.2470, 0.2435, 0.2616]     # [ASSUMED] Standard CIFAR-10 normalization
+  augmentation:
+    random_crop: 32                  # [ASSUMED] Standard CIFAR-10 augmentation
+    crop_padding: 4                  # [ASSUMED]
+    random_horizontal_flip: true     # [ASSUMED]
+
+# Backbone architectures
+backbones:
+  - name: "alexnet"                  # [PAPER] Table 2
+  - name: "vgg16"                    # [ASSUMED] VGG variant — most common
+  - name: "resnet18"                 # [ASSUMED] ResNet variant — standard for 32×32
+  - name: "densenet121"              # [ASSUMED] DenseNet variant — most common
+  - name: "vit"                      # [PAPER] Table 2
+    patch_size: 4                    # [ASSUMED] 32/4 = 8 patches per side
+    embed_dim: 256                   # [ASSUMED] Small ViT for 32×32
+    num_heads: 8                     # [ASSUMED]
+    num_layers: 6                    # [ASSUMED]
+    mlp_ratio: 4.0                   # [ASSUMED]
+
+# Training
+training:
+  batch_size: 128                    # [ASSUMED] Standard for CIFAR-10
+  epochs: 100                        # [ASSUMED] Standard for convergence
+  optimizer: "adam"                   # [ASSUMED] Standard choice
+  learning_rate: 0.001               # [ASSUMED] Standard Adam LR
+  weight_decay: 0.0001               # [ASSUMED] Mild regularization
+  scheduler: "cosine"                # [ASSUMED] CosineAnnealingLR
+  num_workers: 4                     # [ASSUMED] Data loading workers
+  seed: 42                           # [ASSUMED] Reproducibility
+
+# SpectraShield parameters
+spectrashield:
+  # Frequency-Partitioned Obfuscation (FPO)
+  fpo:
+    noise_scale: 0.1                 # σ — Gaussian noise std
+    noise_amplification: 1.0         # α — noise multiplier on masked components
+    mask_init: 0.0                   # Initial logit for sigmoid mask (sigmoid(0)=0.5)
+
+  # Harmonic Gating Activation (HGA)
+  hga:
+    init_alpha: 1.0                  # Initial frequency parameter
+    init_beta: 0.0                   # Initial phase parameter
+
+  # Frequency Alignment Loss (FAL)
+  loss:
+    fal_weight: 0.1                  # λ — weight for frequency alignment loss
+    mask_sparsity_weight: 0.01       # μ — weight for mask sparsity (L1)
+
+# Evaluation
+evaluation:
+  metric: "accuracy"                 # [PAPER] Table 2 metric
+  throughput_warmup_batches: 10      # [ASSUMED] Warm-up for throughput measurement
+  throughput_measure_batches: 50     # [ASSUMED] Batches for timing
+
+# Output paths
+output:
+  checkpoint_dir: "results/checkpoints/cifar10"
+  log_dir: "results/logs/cifar10"
+  results_dir: "results/tables"
